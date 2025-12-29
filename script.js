@@ -187,3 +187,18 @@ function handleMouseLeave() {
   easeFactor = 0.02;
   targetMousePosition = {...prevPosition};
 }
+
+window.addEventListener("resize", onWindowResize, false);
+
+function onWindowResize() {
+  const aspectRatio = window.innerWidth / window.innerHeight;
+  camera.left = -1;
+  camera.right = 1;
+  camera.top = 1 / aspectRatio;
+  camera.bottom = -1 / aspectRatio;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  reloadTexture();
+}
